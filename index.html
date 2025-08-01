@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Book Wishlist</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
+  </head>
+  <body>
+    <div id="app" class="container">
+      <h1>📚 Book Wishlist</h1>
+
+      <div class="form">
+        <input v-model="newBook.title" placeholder="Judul Buku" />
+        <input v-model="newBook.author" placeholder="Penulis" />
+        <input v-model="newBook.genre" placeholder="Genre" />
+        <select v-model="newBook.status">
+          <option disabled value="">Pilih Status</option>
+          <option>Belum Dibaca</option>
+          <option>Sedang Dibaca</option>
+          <option>Sudah Dibaca</option>
+        </select>
+        <button @click="addBook" class="add-btn">Tambah Buku</button>
+      </div>
+
+      <!-- Tambahkan margin-top ke bagian filter -->
+      <div class="filter">
+        <label>Filter:</label>
+        <select v-model="filterStatus">
+          <option value="">Semua</option>
+          <option>Belum Dibaca</option>
+          <option>Sedang Dibaca</option>
+          <option>Sudah Dibaca</option>
+        </select>
+      </div>
+
+      <ul class="book-list">
+        <li v-for="(book, index) in filteredBooks" :key="index">
+          <strong>{{ book.title }}</strong> oleh {{ book.author }} ({{
+          book.genre }}) <br />
+          <span>Status: {{ book.status }}</span>
+          <button @click="removeBook(index)">❌</button>
+        </li>
+      </ul>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
